@@ -72,4 +72,6 @@ print("\nINTEGRITY VERIFICATION")
 print("----------------------")
 print(f"Local checksum: {local_checksum}")
 print(f"MinIO checksum: {minio_checksum}")
-print(f"Checksums match: {local_checksum == minio_checksum}")
+if local_checksum != minio_checksum:
+    raise ValueError("ERROR: MinIO file integrity verification failed!")
+print("Checksums match: True")
