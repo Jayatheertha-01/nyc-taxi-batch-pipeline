@@ -93,3 +93,21 @@ The pipeline successfully processed the January 2024 dataset, producing 257 aggr
 ## Repository
 
 GitHub: https://github.com/Jayatheertha-01/nyc-taxi-batch-pipeline
+
+## Dataset Setup
+
+The raw dataset is not included in this GitHub repository because of its file size.
+
+1. Download the January 2024 Yellow Taxi Trip Records from the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
+2. Create the following folder structure in the project root:
+
+   ```text
+   data/
+   └── raw/
+   ```
+
+3. Place the downloaded Parquet file inside `data/raw/` using this exact filename:
+
+   `yellow_tripdata_2024-01.parquet`
+
+4. Create a `.env` file in the project root and configure the required MinIO and PostgreSQL credentials. Use the variable names shown in the project's configuration and never commit this file to GitHub.
