@@ -5,7 +5,6 @@ USER root
 WORKDIR /app
 
 COPY spark/ /app/spark/
-COPY data/raw/ /app/data/raw/
 
 RUN mkdir -p /app/data/processed
 
