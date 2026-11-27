@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir boto3 pandas pyarrow python-dotenv psycopg2-binary
+
+COPY database/ /app/database/
+
+CMD ["python", "/app/database/load_features.py"]

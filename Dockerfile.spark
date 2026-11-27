@@ -1,0 +1,12 @@
+FROM apache/spark:4.0.1
+
+USER root
+
+WORKDIR /app
+
+COPY spark/ /app/spark/
+COPY data/raw/ /app/data/raw/
+
+RUN mkdir -p /app/data/processed
+
+CMD ["/opt/spark/bin/spark-submit", "/app/spark/process_taxi_data.py"]
